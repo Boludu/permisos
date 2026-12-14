@@ -6,6 +6,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { ImagePermissions } from '@/components/permisos/image-permissions';
 import { ImageProcessing } from '@/components/permisos/image-processing';
 import { AudioPermissions } from '@/components/permisos/audio-permissions';
+import { VideoAnimation } from '@/components/permisos/video-animation';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
@@ -26,6 +27,7 @@ export default function HomeScreen() {
           <ImagePermissions onImageSelected={setOriginal} />
           {original && <ImageProcessing key={original.uri} original={original} />}
           <AudioPermissions />
+          <VideoAnimation />
         </ScrollView>
       </SafeAreaView>
     </ThemedView>
