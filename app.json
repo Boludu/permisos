@@ -26,6 +26,14 @@
     "plugins": [
       "expo-router",
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "Permet que $(PRODUCT_NAME) accedeixi a les teves fotos.",
+          "cameraPermission": "Permet que $(PRODUCT_NAME) utilitzi la càmera.",
+          "microphonePermission": false
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "backgroundColor": "#208AEF",
