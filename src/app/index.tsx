@@ -1,12 +1,17 @@
+import { useState } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import * as ImagePicker from 'expo-image-picker';
 
 import { ImagePermissions } from '@/components/permisos/image-permissions';
+import { ImageProcessing } from '@/components/permisos/image-processing';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 
 export default function HomeScreen() {
+  const [original, setOriginal] = useState<ImagePicker.ImagePickerAsset | null>(null);
+
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
@@ -17,7 +22,8 @@ export default function HomeScreen() {
           <ThemedText themeColor="textSecondary" style={styles.description}>
             Selecciona una foto de la galeria o fes-ne una amb la càmera.
           </ThemedText>
-          <ImagePermissions />
+          <ImagePermissions onImageSelected={setOriginal} />
+          {original && <ImageProcessing key={original.uri} original={original} />}
         </ScrollView>
       </SafeAreaView>
     </ThemedView>
