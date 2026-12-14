@@ -5,6 +5,7 @@ import * as ImagePicker from 'expo-image-picker';
 
 import { ImagePermissions } from '@/components/permisos/image-permissions';
 import { ImageProcessing } from '@/components/permisos/image-processing';
+import { AudioPermissions } from '@/components/permisos/audio-permissions';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
@@ -17,13 +18,14 @@ export default function HomeScreen() {
       <SafeAreaView style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.content}>
           <ThemedText type="subtitle" style={styles.heading}>
-            Permisos d’imatge
+            Permisos del dispositiu
           </ThemedText>
           <ThemedText themeColor="textSecondary" style={styles.description}>
-            Selecciona una foto de la galeria o fes-ne una amb la càmera.
+            Prova els permisos de fotos, càmera i micròfon.
           </ThemedText>
           <ImagePermissions onImageSelected={setOriginal} />
           {original && <ImageProcessing key={original.uri} original={original} />}
+          <AudioPermissions />
         </ScrollView>
       </SafeAreaView>
     </ThemedView>

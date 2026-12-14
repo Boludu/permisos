@@ -30,7 +30,7 @@
         {
           "photosPermission": "Permet que $(PRODUCT_NAME) accedeixi a les teves fotos.",
           "cameraPermission": "Permet que $(PRODUCT_NAME) utilitzi la càmera.",
-          "microphonePermission": false
+          "microphonePermission": "Permet que $(PRODUCT_NAME) utilitzi el micròfon per gravar àudio."
         }
       ],
       [
@@ -39,6 +39,14 @@
           "backgroundColor": "#208AEF",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Permet que $(PRODUCT_NAME) utilitzi el micròfon per gravar àudio.",
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
         }
       ]
     ],
