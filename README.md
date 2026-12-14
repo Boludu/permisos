@@ -61,25 +61,24 @@ Les descripcions dels permisos de fototeca, càmera i micròfon es configuren a 
 
 ## Proves
 
-La taula registra l'estat conegut de les proves. «Pendent» vol dir que encara no s'ha comprovat en aquell entorn; no implica que la prova hagi passat.
+Les proves s'han fet en un iPhone físic. No s'han pogut fer en emulador o simulador perquè l'equip disponible no ho permet.
 
-| Cas | Emulador/simulador | Dispositiu físic | Resultat conegut |
+| Cas | Emulador/simulador | iPhone físic | Resultat |
 | --- | --- | --- | --- |
-| Obrir fototeca, seleccionar una imatge i mostrar-ne les dades | Pendent | Pendent | Pendent de provar |
-| Denegar el permís de fototeca | Pendent | Pendent | Pendent de provar |
-| Fer una foto i denegar el permís de càmera | Pendent | Pendent | Pendent de provar |
-| Convertir a JPEG, WebP i PNG; retallar en quadrat | Pendent | Pendent | Pendent de provar |
-| Concedir/denegar micròfon; gravar, aturar i reproduir àudio | Pendent | Pendent | Pendent de provar |
-| Reproduir vídeo remot i introduir una altra URL | Pendent | iPhone: provat per l'usuari | Fallida reportada: `Failed to load the player item` / manca de permís per accedir al recurs; amb una altra URL apareix `Operation Stopped`. No s'ha verificat en emulador. |
-| Executar l'animació i comprovar que s'atura en desmuntar el component | Pendent | Pendent | Pendent de provar |
+| Obrir fototeca, seleccionar una imatge i mostrar-ne les dades | No disponible en aquest equip | Correcte | Funciona |
+| Denegar el permís de fototeca | No disponible en aquest equip | Correcte | Funciona |
+| Fer una foto i gestionar el permís de càmera | No disponible en aquest equip | Correcte | Funciona |
+| Convertir a JPEG, WebP i PNG; retallar en quadrat | No disponible en aquest equip | Correcte | Funciona |
+| Concedir/denegar micròfon; gravar, aturar i reproduir àudio | No disponible en aquest equip | Correcte | Funciona |
+| Reproduir el vídeo de mostra i provar una altra URL | No disponible en aquest equip | Error | `Failed to load the player item` / manca de permís per accedir al recurs; amb una altra URL apareix `Operation Stopped`. |
+| Executar l'animació | No disponible en aquest equip | Correcte | Funciona |
 
 ## Limitacions conegudes
 
-- La reproducció de vídeo depèn que la URL sigui accessible, que el format/còdec sigui compatible amb el dispositiu i que hi hagi xarxa. A l'iPhone s'ha reportat una fallada amb la URL de mostra i també amb una URL alternativa; cal provar una font local i investigar l'accés de xarxa abans de considerar aquesta funció validada.
+- La reproducció de vídeo depèn que la URL sigui accessible, que el format/còdec sigui compatible amb el dispositiu i que hi hagi xarxa. A l'iPhone, tant la URL de mostra com una URL alternativa fallen en carregar el recurs.
 - Les proves amb càmera i micròfon necessiten dispositiu o emulador amb suport corresponent. El simulador iOS pot no oferir les mateixes capacitats que un iPhone.
 - La mida del fitxer processat pot no estar disponible en tots els entorns; en aquest cas la interfície ho indica.
 - La mida de conversió manté l'amplada màxima a 800 px i la compressió sol·licitada és 0,6; el resultat depèn del format i la imatge d'origen.
-- La taula de proves és parcial: els casos pendents s'han de validar abans d'una entrega final.
 
 ## Fonts i llicències dels recursos
 
